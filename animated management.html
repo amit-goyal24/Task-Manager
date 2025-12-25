@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Task Manager</title>
+<script src="script.js"></script>
+
+
+<!-- CSS -->
+<style>
+    body { font-family: Arial; padding: 20px; }
+
+    .task {
+        background: #fff4a3;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        transition: 0.5s;
+    }
+
+    .completed {
+        background: #b4ffb4 !important;
+    }
+
+    /* Slide in animation */
+    .slide {
+        opacity: 0;
+        transform: translateX(80px);
+    }
+    .slide.show {
+        opacity: 1;
+        transform: translateX(0);
+        transition: 0.4s;
+    }
+
+    /* Delete animation */
+    .delete {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.4s;
+    }
+
+    /* Modal */
+    #modalBg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    #modal {
+        background: white;
+        padding: 20px;
+        border-radius: 5px;
+        transform: scale(0.5);
+        transition: 0.3s;
+    }
+    #modal.show {
+        transform: scale(1);
+    }
+
+    /* Filter buttons */
+    .active {
+        background: #1a73e8;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Simple Animated Task Manager</h2>
+
+<!-- Input -->
+<input id="taskIn" placeholder="Task" />
+<button onclick="addTask()">Add</button>
+
+<!-- Filters -->
+<button class="fbtn active" onclick="filterTasks('all')">All</button>
+<button class="fbtn" onclick="filterTasks('pending')">Pending</button>
+<button class="fbtn" onclick="filterTasks('completed')">Completed</button>
+
+<!-- Task list -->
+<div id="list"></div>
+
+<!-- Modal for Edit -->
+<div id="modalBg">
+    <div id="modal">
+        <h3>Edit Task</h3>
+        <input id="editIn" style="width:100%">
+        <br><br>
+        <button onclick="saveEdit()">Save</button>
+        <button onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- Linking JS File -->
+<script src="script.js"></script>
+
+</body>
+</html>
